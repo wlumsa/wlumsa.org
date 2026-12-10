@@ -61,7 +61,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
-    "framer-motion": "^14.9.1",
+    "motion": "^14.9.1",
     "lucide-react": "^1.69.0",
     "next": "^16.4.5",
     "next-sitemap": "^4.2.3",
