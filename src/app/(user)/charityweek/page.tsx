@@ -80,7 +80,7 @@ export default async function CharityEventsPage() {
         <CharityHeader page="events" name={hub?.eyebrow} />
 
         <section
-          className={styles.eventsSection}
+          className={`${styles.eventsSection} ${styles.agenda}`}
           id="events"
           aria-labelledby="upcoming-title"
         >
@@ -125,11 +125,11 @@ export default async function CharityEventsPage() {
             <div className={styles.emptySchedule}>
               <p>
                 {campaigns
-                  ? "No upcoming events are listed yet."
+                  ? "No events scheduled."
                   : "The event schedule is temporarily unavailable."}
               </p>
               <a href={instagramURL} target="_blank" rel="noopener noreferrer">
-                Get updates on Instagram <ExternalLink aria-hidden="true" />
+                Updates on Instagram <ExternalLink aria-hidden="true" />
               </a>
             </div>
           )}
