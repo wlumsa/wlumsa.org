@@ -10,6 +10,7 @@ import * as migration_20261101_051329_charity_cms from './20261101_051329_charit
 import * as migration_20261101_194000_publish_charity_week_2026 from './20261101_194000_publish_charity_week_2026';
 import * as migration_20261101_201500_sync_charity_week_version from './20261101_201500_sync_charity_week_version';
 import * as migration_20261125_000100_payload_storage_and_auth_fields from './20261125_000100_payload_storage_and_auth_fields';
+import * as migration_20261209_000100_update_charity_week_2026_total from './20261209_000100_update_charity_week_2026_total';
 
 export const migrations = [
   {
@@ -71,5 +72,10 @@ export const migrations = [
     up: migration_20261125_000100_payload_storage_and_auth_fields.up,
     down: migration_20261125_000100_payload_storage_and_auth_fields.down,
     name: '20261125_000100_payload_storage_and_auth_fields'
+  },
+  {
+    up: migration_20261209_000100_update_charity_week_2026_total.up,
+    down: migration_20261209_000100_update_charity_week_2026_total.down,
+    name: '20261209_000100_update_charity_week_2026_total',
   },
 ];

@@ -1,4 +1,4 @@
-import type { Media } from "@/payload-types";
+import type { CharityCampaign, Event, Media } from "@/payload-types";
 
 export const CHARITY_INSTAGRAM = "https://www.instagram.com/wlumsa.charity/";
 
@@ -66,4 +66,31 @@ export function formatMoney(amount: number, currency: "CAD" | "USD") {
     currency,
     maximumFractionDigits: amount % 1 === 0 ? 0 : 2,
   }).format(amount);
+}
+
+export function getUpcomingCharityEvents(
+  campaigns: CharityCampaign[],
+  now: number
+) {
+  const upcoming = new Map<
+    number,
+    {
+      event: Event;
+      time: number;
+      campaignTitle: string;
+    }
+  >();
+
+  for (const campaign of campaigns) {
+    if (campaign.phase === "completed") continue;
+    for (const event of campaign.events || []) {
+      if (typeof event === "number" || !event || upcoming.has(event.id))
+        continue;
+      const time = new Date(event.date).getTime();
+      if (time >= now)
+        upcoming.set(event.id, { event, time, campaignTitle: campaign.title });
+    }
+  }
+
+  return [...upcoming.values()].sort((a, b) => a.time - b.time);
 }

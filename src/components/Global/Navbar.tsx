@@ -34,7 +34,7 @@ function normalizeNavigationItems(items: Nav["items"]): Nav["items"] {
           links: [
             {
               id: "charity-week-fallback",
-              title: "Charity Week",
+              title: "Charity Events",
               url: "/charityweek",
             },
           ],

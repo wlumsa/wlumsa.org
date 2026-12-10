@@ -1,0 +1,16 @@
+.footer {
+  background-color: color-mix(in srgb, var(--color-base-100) 94%, #d4b980);
+}
+
+:global([data-theme="darkTheme"]) .footer {
+  background-color: var(--color-base-200);
+}
+
+.signature {
+  background: #251832;
+  color: #fffaf2;
+}
+
+.signature a:focus-visible {
+  outline-color: #f2d392;
+}

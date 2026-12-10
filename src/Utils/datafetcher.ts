@@ -97,23 +97,6 @@ export async function fetchCharityCampaigns(): Promise<CharityCampaign[]> {
   return campaigns.docs;
 }
 
-export async function fetchCurrentCharityWeekCampaign() {
-  const campaigns = await fetchCharityCampaigns();
-  return (
-    campaigns.find(
-      (campaign) =>
-        campaign.campaignType === "charity-week" && campaign.phase === "active"
-    ) ||
-    campaigns.find(
-      (campaign) =>
-        campaign.campaignType === "charity-week" &&
-        campaign.phase === "upcoming"
-    ) ||
-    campaigns.find((campaign) => campaign.campaignType === "charity-week") ||
-    null
-  );
-}
-
 export async function fetchCharityWeekCampaignByYear(year: number) {
   const payload = await getPayloadInstance();
   const result = await payload.find({

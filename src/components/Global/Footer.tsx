@@ -2,6 +2,7 @@ import type { Footer, Social } from "@/payload-types";
 import Image from "next/image";
 import Link from "next/link";
 import logo from "../../logo.png";
+import styles from "./Footer.module.css";
 
 interface FooterProps {
   footerGroups: Footer;
@@ -9,8 +10,8 @@ interface FooterProps {
 }
 
 const charityLinks = [
-  { id: "charity-home-footer", title: "Charity Home", url: "/charity" },
-  { id: "charity-week-footer", title: "Charity Week", url: "/charityweek" },
+  { id: "charity-home-footer", title: "Charity Resources", url: "/charity" },
+  { id: "charity-week-footer", title: "Charity Events", url: "/charityweek" },
 ];
 
 const focusStyle =
@@ -46,17 +47,17 @@ export default function FooterComponent({
   return (
     <footer
       id="footer"
-      className="border-t border-base-300 bg-base-200/50 text-base-content"
+      className={`${styles.footer} border-t border-base-300 text-base-content`}
     >
       <div className="mx-auto max-w-6xl px-6 sm:px-8 lg:px-10">
         <nav
           aria-label="Footer"
-          className="grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:py-12"
+          className="grid grid-cols-2 gap-x-6 gap-y-7 py-9 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] sm:py-11"
         >
           {footerItems.map(({ id, label, links }) =>
             links?.length ? (
               <div key={id ?? label} className="min-w-0">
-                <h2 className="mb-3 text-sm font-semibold break-words">
+                <h2 className="mb-2 text-base font-semibold break-words">
                   {label}
                 </h2>
                 <ul className="space-y-1">
@@ -75,22 +76,27 @@ export default function FooterComponent({
             ) : null
           )}
         </nav>
+      </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-base-300 py-5">
+      <div className={styles.signature}>
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-x-8 gap-y-3 px-6 py-5 sm:flex-row sm:flex-wrap sm:justify-between sm:px-8 lg:px-10">
           <Link
             href="/"
             prefetch={false}
             className={`inline-flex items-center gap-3 rounded-sm text-sm leading-snug font-medium underline-offset-4 hover:underline ${focusStyle}`}
           >
-            <Image src={logo} alt="" className="size-9 shrink-0" />
+            <Image src={logo} alt="" className="size-10 shrink-0" />
             <span>
-              Wilfrid Laurier University
-              <br />
-              Muslim Students’ Association
+              <span className="block font-semibold">
+                Muslim Students’ Association
+              </span>
+              <span className="block text-xs text-white/75">
+                Wilfrid Laurier University
+              </span>
             </span>
           </Link>
 
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap justify-center gap-1">
             {socialData.map(({ id, title, link, icon }) =>
               typeof link === "object" && link?.url ? (
                 <a
@@ -99,7 +105,7 @@ export default function FooterComponent({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={title}
-                  className={`grid size-11 place-items-center rounded-md text-base-content/75 hover:bg-base-300 hover:text-base-content ${focusStyle}`}
+                  className={`grid size-11 place-items-center rounded-md text-white/80 hover:bg-white/10 hover:text-white active:bg-white/15 ${focusStyle}`}
                 >
                   <svg
                     aria-hidden="true"
