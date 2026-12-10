@@ -25,29 +25,6 @@ import styles from "./charityweek.module.css";
 const CHARITY_WEEK_LOGO =
   "https://mrucujpvbprmpznsgmfr.supabase.co/storage/v1/object/public/msa_public/media/Charity-Week-Circles-Stars-FULL-COLOUR-e1596728962318.png";
 
-const LEGACY_CHARITY_WEEK_IMAGES = [
-  {
-    src: "https://mrucujpvbprmpznsgmfr.supabase.co/storage/v1/object/public/msa_public/Photos/bakesale.png",
-    alt: "Charity Week bake sale table from the previous campaign page",
-    label: "Charity Week booth",
-  },
-  {
-    src: "https://mrucujpvbprmpznsgmfr.supabase.co/storage/v1/object/public/msa_public/Photos/auctionnight.png",
-    alt: "WLU MSA Charity Week auction night from the previous campaign page",
-    label: "Auction Night",
-  },
-  {
-    src: "https://mrucujpvbprmpznsgmfr.supabase.co/storage/v1/object/public/msa_public/Photos/palestine.png",
-    alt: "Campaign impact photograph previously shown for Palestine",
-    label: "Previous campaign — Palestine",
-  },
-  {
-    src: "https://mrucujpvbprmpznsgmfr.supabase.co/storage/v1/object/public/msa_public/Photos/bangladesh.png",
-    alt: "Campaign impact photograph previously shown for Bangladesh",
-    label: "Previous campaign — Bangladesh",
-  },
-] as const;
-
 function isEvent(value: Event | number): value is Event {
   return typeof value === "object" && value !== null;
 }
@@ -71,123 +48,6 @@ function EditorialImage({
       sizes={sizes}
       className={styles.coverImage}
     />
-  );
-}
-
-export function CharityWeekEmptyState() {
-  return (
-    <div className={styles.page}>
-      <header className={styles.hero}>
-        <div className={styles.paperGrid} aria-hidden="true" />
-        <div className={styles.blueShape} aria-hidden="true" />
-        <div className={styles.orangeShape} aria-hidden="true" />
-
-        <div className={styles.dateStamp}>
-          <span>WLU</span>
-          <strong>MSA</strong>
-          <small>Charity</small>
-        </div>
-
-        <figure
-          className={`${styles.heroPhoto} ${styles.heroPhotoCampus} ${styles.emptyPoster}`}
-        >
-          <span className={styles.tape} aria-hidden="true" />
-          <div className={styles.heroPhotoFrame}>
-            <Image
-              src={CHARITY_WEEK_LOGO}
-              width={180}
-              height={180}
-              alt="Charity Week"
-              priority
-            />
-          </div>
-          <figcaption>WLU MSA Charity Week</figcaption>
-        </figure>
-
-        <div className={styles.heroContent}>
-          <div className={styles.campaignMeta}>
-            <span>No current campaign</span>
-          </div>
-          <p className={styles.heroPrompt}>Charity Week asks</p>
-          <h1 aria-label="What can one campus do in one week?">
-            <span>What can</span>
-            <span>one campus</span>
-            <span>do in one week?</span>
-          </h1>
-
-          <div className={styles.heroStamp}>
-            <Image
-              src={CHARITY_WEEK_LOGO}
-              width={104}
-              height={104}
-              alt="Charity Week"
-              priority
-            />
-          </div>
-
-          <div className={styles.heroBottom}>
-            <div>
-              <strong>No Charity Week campaign is currently published.</strong>
-              <p>
-                There are no current dates, registrations, or donation links on
-                this page. Confirmed campaign information will appear here when
-                it is published by the charity team.
-              </p>
-            </div>
-            <div className={styles.heroActions}>
-              <Link href="/charity" className={styles.primaryAction}>
-                <ArrowLeft aria-hidden="true" /> Charity home
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.heroFragments} aria-label="WLU MSA Charity Week">
-          <span>
-            <strong>WLU</strong> MSA
-          </span>
-          <span>
-            <strong>Charity</strong> Week
-          </span>
-          <span>
-            <strong>Laurier</strong> Students
-          </span>
-          <span>
-            <strong>Waterloo</strong> Ontario
-          </span>
-        </div>
-      </header>
-
-      <section className={styles.legacyPreview} aria-labelledby="legacy-title">
-        <div className={styles.legacyHeading}>
-          <div>
-            <p>Photo archive</p>
-            <h2 id="legacy-title">Previous Charity Week moments.</h2>
-          </div>
-          <p>
-            These photographs come from the former Charity Week page. They are
-            shown as an archive—not as current events, donation opportunities,
-            or newly verified impact claims.
-          </p>
-        </div>
-        <div className={styles.legacyGrid}>
-          {LEGACY_CHARITY_WEEK_IMAGES.map((image) => (
-            <figure key={image.src}>
-              <div>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 680px) 88vw, 25vw"
-                  className={styles.coverImage}
-                />
-              </div>
-              <figcaption>{image.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    </div>
   );
 }
 
@@ -326,8 +186,8 @@ export default function CharityWeekView({
                   Campaign recap <ExternalLink aria-hidden="true" />
                 </a>
               ) : null}
-              <Link href="/charity" className={styles.secondaryAction}>
-                <ArrowLeft aria-hidden="true" /> Charity home
+              <Link href="/charityweek" className={styles.secondaryAction}>
+                <ArrowLeft aria-hidden="true" /> Charity events
               </Link>
             </div>
           </div>
@@ -357,7 +217,7 @@ export default function CharityWeekView({
         </div>
       </header>
 
-      <main>
+      <div className={styles.campaignContent}>
         {!isActive ? (
           <section className={styles.phaseNotice}>
             <strong>
@@ -602,7 +462,7 @@ export default function CharityWeekView({
             ))}
           </nav>
         ) : null}
-      </main>
+      </div>
     </div>
   );
 }

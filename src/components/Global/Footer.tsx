@@ -9,8 +9,8 @@ interface FooterProps {
 }
 
 const charityLinks = [
-  { id: "charity-home-footer", title: "Charity Home", url: "/charity" },
-  { id: "charity-week-footer", title: "Charity Week", url: "/charityweek" },
+  { id: "charity-home-footer", title: "Charity Resources", url: "/charity" },
+  { id: "charity-week-footer", title: "Charity Events", url: "/charityweek" },
 ];
 
 const focusStyle =

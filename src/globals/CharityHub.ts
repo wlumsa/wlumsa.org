@@ -30,6 +30,7 @@ const CharityHub: GlobalConfig = {
     afterChange: [
       async () => {
         revalidatePath("/charity");
+        revalidatePath("/charityweek");
       },
     ],
   },
