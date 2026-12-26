@@ -6,21 +6,21 @@ export default function CharityHeader({
   page,
   name,
 }: {
-  page: "resources" | "events";
+  page: "overview" | "events";
   name?: string | null;
 }) {
   return (
     <header className={styles.header}>
       <div className={styles.identity}>
         <p>{name || "WLU MSA Charity"}</p>
-        <h1>{page === "resources" ? "Charity resources" : "Charity events"}</h1>
+        <h1>{page === "overview" ? "Our charity work" : "Charity events"}</h1>
       </div>
       <nav className={styles.sectionNav} aria-label="Charity pages">
         <Link
           href="/charity"
-          aria-current={page === "resources" ? "page" : undefined}
+          aria-current={page === "overview" ? "page" : undefined}
         >
-          Resources
+          Our work
         </Link>
         <Link
           href="/charityweek"

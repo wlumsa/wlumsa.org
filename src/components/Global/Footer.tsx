@@ -10,7 +10,7 @@ interface FooterProps {
 }
 
 const charityLinks = [
-  { id: "charity-home-footer", title: "Charity Resources", url: "/charity" },
+  { id: "charity-home-footer", title: "Charity", url: "/charity" },
   { id: "charity-week-footer", title: "Charity Events", url: "/charityweek" },
 ];
 

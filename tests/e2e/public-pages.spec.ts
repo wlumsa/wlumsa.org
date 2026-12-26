@@ -4,7 +4,7 @@ const publicPages = [
   { heading: "Events", path: "/events" },
   { heading: "MSA Blog", path: "/blog" },
   { heading: "Prayer Information", path: "/prayerinfo" },
-  { heading: "Charity resources", path: "/charity" },
+  { heading: "Our charity work", path: "/charity" },
 ];
 
 test("homepage loads", async ({ page }) => {
