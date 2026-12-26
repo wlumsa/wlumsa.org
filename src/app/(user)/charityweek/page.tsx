@@ -76,7 +76,7 @@ export default async function CharityEventsPage() {
 
   return (
     <div className={styles.hubPage}>
-      <div className={styles.eventsShell}>
+      <div className={styles.pageShell}>
         <CharityHeader page="events" name={hub?.eyebrow} />
 
         <section
