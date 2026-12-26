@@ -16,21 +16,21 @@ export default function Hero({ mediaDocs, socialLinks }: HeroProps) {
     <section
       id="hero"
       aria-labelledby="hero-greeting"
-      className="relative hero min-h-screen w-full overflow-hidden"
+      className={`relative hero w-full overflow-hidden ${styles.hero}`}
     >
       {photo?.url ? (
-        <Image
-          fill
-          priority
-          sizes="100vw"
-          src={photo.url}
-          alt=""
-          className="scale-105 object-cover blur-sm"
-        />
-      ) : (
-        <div className="absolute inset-0 bg-[#2e046d]" />
-      )}
-      <div className="absolute inset-0 bg-black/40" />
+        <div className={styles.backdrop}>
+          <Image
+            fill
+            priority
+            sizes="100vw"
+            src={photo.url}
+            alt=""
+            className={`object-cover blur-sm ${styles.photo}`}
+          />
+        </div>
+      ) : null}
+      <div className={`absolute inset-0 ${styles.shade}`} />
 
       <div className="relative hero-content text-center">
         <div className="max-w-lg">
@@ -38,16 +38,21 @@ export default function Hero({ mediaDocs, socialLinks }: HeroProps) {
             <Image
               src="/Assalamu-aleykum.svg"
               alt="Assalamu alaikum"
+              priority
               width={720}
               height={280}
-              className="mx-auto mb-5 h-auto w-full max-w-sm"
+              className="h-auto w-full"
             />
           </h1>
-          <blockquote className={`mb-5 text-white ${styles.verse}`}>
-            “The believers are but brothers, so make settlement between your
-            brothers. And fear Allāh that you may receive mercy.”
-            (Quran&nbsp;49:10)
-          </blockquote>
+          <figure className={styles.quotation}>
+            <blockquote className={styles.verse}>
+              “The believers are but brothers, so make settlement between your
+              brothers. And fear Allāh that you may receive mercy.”
+            </blockquote>
+            <figcaption className={styles.citation}>
+              (Quran&nbsp;49:10)
+            </figcaption>
+          </figure>
           <div className="mb-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="https://docs.google.com/forms/d/e/1FAIpQLSfwn-5xuz58a9nzINqZoofyiMr-C7lphMs5KesnzVOB1jrXNg/viewform"
@@ -58,7 +63,7 @@ export default function Hero({ mediaDocs, socialLinks }: HeroProps) {
             <GetStartedButton
               href="/guidebook"
               variant="secondary"
-              className="h-12 rounded-lg px-6 font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white motion-reduce:transition-none motion-reduce:[&_*]:transition-none"
+              className="h-12 rounded-lg px-6 font-semibold whitespace-nowrap motion-reduce:transition-none motion-reduce:[&_*]:transition-none"
               style={{
                 backgroundColor: "#e7ac3b",
                 color: "#1a1200",

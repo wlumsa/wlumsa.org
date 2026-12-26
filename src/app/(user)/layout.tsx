@@ -69,11 +69,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Fetch data from database for dynamic data
-  //const navbarData = await getNavbarData();
-  const socialData = await fetchSocialData();
-  const footerData = await fetchFooterData();
-  const navbarData = await fetchNavData();
+  const [socialData, footerData, navbarData] = await Promise.all([
+    fetchSocialData(),
+    fetchFooterData(),
+    fetchNavData(),
+  ]);
   return (
     <html
       lang="en"

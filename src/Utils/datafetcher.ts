@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "./client";
 import { getPayload } from "payload";
 import configPromise from "@payload-config";
@@ -44,7 +45,7 @@ export async function getMediaFiles(limit = 100) {
   return media.docs;
 }
 
-export async function fetchSocialData() {
+export const fetchSocialData = cache(async function fetchSocialData() {
   const payload = await getPayloadInstance();
   const socials = await payload.find({
     collection: "Socials",
@@ -52,7 +53,7 @@ export async function fetchSocialData() {
   });
 
   return socials.docs;
-}
+});
 
 export async function fetchNavData() {
   const payload = await getPayloadInstance();
